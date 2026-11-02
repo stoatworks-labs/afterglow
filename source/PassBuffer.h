@@ -7,7 +7,7 @@ namespace afterglow
 /**
 	An off-screen buffer for one stage of the chain, or one slot of the queue.
 
-	Three things on top of the SDK's FFGLFBO.
+	Four things on top of the SDK's FFGLFBO.
 
 	**It reallocates only when it has to.** `Ensure()` is called every frame,
 	for every slot, and is a no-op in the overwhelming majority of them. That
@@ -42,6 +42,12 @@ namespace afterglow
 	data rather than a picture is the usual reason to add a pass, and the
 	trap when that day comes is silent -- `GL_LINEAR` on a data buffer does
 	not fail, it returns plausible averages of unrelated numbers.
+
+	**It has no depth buffer.** `FFGLFBO::Initialise()` always attaches a
+	24-bit depth renderbuffer the size of the picture, and nothing here draws
+	with depth: at 4K that is about 32 MB a buffer for nothing. Ensure()
+	allocates through InitialiseColourOnly() instead, the same steps with the
+	colour texture alone.
 */
 class PassBuffer : public ffglex::FFGLFBO
 {
@@ -102,6 +108,11 @@ public:
 	}
 
 private:
+	/// FFGLFBO::Initialise() less the depth renderbuffer: the framebuffer, the
+	/// colour texture and its attachment, and everything released again if
+	/// the framebuffer is not complete.
+	bool InitialiseColourOnly( GLsizei requestedWidth, GLsizei requestedHeight, GLint format );
+
 	Sampling sampling = Sampling::Nearest;
 };
 
