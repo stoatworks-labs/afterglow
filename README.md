@@ -22,6 +22,8 @@ and further round the colour wheel than the one in front of it, until it reaches
 end and drops off. That makes it neither a blur nor a feedback loop, and there's a
 section further down on why.
 
+The [project page](https://stoatworks-labs.com/software/afterglow/) has the downloads, the [user guide](https://stoatworks-labs.com/software/afterglow/guide/), the video and the [browser demo](https://afterglow-demo.stoatworks-labs.com/).
+
 ![A trail of discrete ghosts behind a moving disc, over a static card that is untouched](docs/trail.png)
 
 *The harness's own moving test card rather than footage. Note what **hasn't**
