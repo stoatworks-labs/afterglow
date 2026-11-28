@@ -19,9 +19,11 @@ fading, and why it's neither a motion blur nor a feedback loop.
 > what went in. All 23 controls are confirmed to change the picture. Both the macOS universal
 > bundle and the Windows x64 DLL build in CI.
 >
-> Still open: it has **never been loaded into Resolume**, and the OpenFX build has only been run as
-> a tool on Resolve's Fusion page (from v0.1.5, which fixed every render failing there). Everything
-> about how the controls *present* in a host is untested. Try it on a spare layer before you put it in a show.
+> Still open: in Resolume **only its preset menu has been checked**. In Arena 7.29 on macOS every
+> preset is listed, and applying each one gives exactly the values it should; that check sets
+> values and reads them back, so how the trail looks there is unchecked. The OpenFX build has only
+> been run as a tool on Resolve's Fusion page (from v0.1.5, which fixed every render failing
+> there). Everything about how the controls *present* in a host is untested. Try it on a spare layer before you put it in a show.
 >
 > This codebase was created with AI assistance, directed and reviewed by a human author.
 
@@ -94,6 +96,13 @@ long is a smear. It's also the render cost and the memory cost, more or less lin
 Frames × Hold frames, so a dozen ghosts at Hold 4 covers about two seconds at 25fps. This costs
 nothing: holding isn't rendering the same thing more often, it's *capturing* less often. Reach
 for it before you reach for a longer queue.
+
+**A frame is a moment, not a draw.** Resolume draws each instant more than once (for the preview,
+the output and the thumbnails). From v0.1.6 only the first of those moves the queue on: a draw at
+the same host time, to within half a millisecond, still draws but doesn't count. Before v0.1.6
+every draw went into the queue as another copy of the same frame, so in Resolume the trail held
+each frame twice and lasted half as long as Frames × Hold says. If the clock stops altogether
+(more than eight draws in a row at the same time), every draw counts again, as it did before.
 
 **Decay** — how the weight falls away along the trail. Below the middle it hangs on and drops away
 late, which is long, even and filmic. Above the middle it falls off immediately and only the last
@@ -212,6 +221,27 @@ machine rather than about the picture.
 | Phosphor | Long, soft, entirely halation: the picture on a tube that has not let go of it. |
 | Ghost Print | The decay on its own, with the live frame left out. |
 
+### Presets in Resolume's own menu
+
+From v0.1.6 Resolume's own preset menu, the dropdown at the top of the effect's panel, has twelve:
+the eight factory looks, which also set the Preset control so the two agree, plus four the control
+doesn't have.
+
+| Preset | What it is |
+| --- | --- |
+| Long Smear | The longest queue, thirty-two frames, falling away late, with a little bleach and halation. |
+| Rainbow Trail | Each ghost further round the colour wheel, with no bleach or halation to dull it. |
+| Ghosts Only | The trail on black with the live frame left out, the brightest ghost winning at each pixel. |
+| Pixel Drift | Each ghost coarser, more crushed and further drifted with its age, added. |
+
+There's nothing to install. The first time Arena or Avenue loads Afterglow, it writes them into
+`Documents/Resolume Arena/Presets/Video Effects/SW Afterglow/` (Avenue's own folder in Avenue)
+before Resolume reads that folder, so they're there on the first launch. Loaded anywhere but
+Resolume, it writes nothing. Like the Preset control, they leave **Resolution** and **Mix** alone,
+and Arena's own Opacity too. Afterglow only replaces a preset it wrote and you haven't changed:
+edit one and yours stays, delete one and it stays gone. Delete the whole folder to get them all
+back. Set `STOATWORKS_ARENA_PRESETS=off` to stop it writing anything.
+
 ---
 
 ## If it looks wrong
@@ -221,6 +251,11 @@ Background → Ghosts, which shows the trail on its own.
 
 **The picture went bright and washy.** Blend is on Screen. Accumulating light is what Screen is
 for; use Blend or Add if you want the effect to be invisible when nothing moves.
+
+**The trail is shorter than Frames says.** From v0.1.6 it shouldn't be. Resolume draws each
+instant more than once, and before v0.1.6 every draw went into the queue, so the trail held each
+frame twice and lasted half as long. If you still see it on v0.1.6 or later, it's a bug worth
+reporting, with the host and version.
 
 **The trail flickers or steps.** Frames is very short, or Hold is high. Both make the queue
 coarse in time; a longer queue at a lower Hold covers the same span more smoothly.

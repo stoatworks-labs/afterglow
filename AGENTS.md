@@ -430,6 +430,17 @@ WebGL. Keep it that way, or the checker cannot import it.
   were counted and skipped rather than failed.
 - **No dead controls**: all 23 parameters measurably change the picture.
 - **Factory presets**: all 8, against all 3 host behaviours, in both builds.
+- **A repeated instant counts once.** 40 frames drawn once against the same 40
+  drawn three times each at the same host time (`agtest --repeat 3`) are the
+  same picture to the byte, at `Hold=0` and `Hold=0.5` (1 and 5 frames a
+  slot). Before v0.1.6 every repeat went into the queue as another copy of the
+  frame; now a draw within `kRepeatSeconds` (half a millisecond) of the last
+  one draws without moving the queue on, and more than `kMaxRepeats` (8) in a
+  row is a stopped clock, so every draw counts again.
+- **Resolume's own preset menu matches the Preset control**:
+  `tools/arena_presets_table.py --check` holds `presets/arena.json` to
+  `source/Presets.h`, and the preset kit's `build . --check` holds the
+  compiled-in XML to `presets/arena.json`.
 - **The demo's shaders** are this repo's, character for character; **the
   demo's maths** agrees to 1.8e-7 relative.
 - **The macOS bundle** is universal (`x86_64 arm64`) and exports `plugMain`.
@@ -445,11 +456,16 @@ WebGL. Keep it that way, or the checker cannot import it.
 
 ### Assumed, not measured
 
-- ☠️ **It has never been loaded into Resolume.** Everything above runs the
-  plugin class directly in a headless GL context. The things that only a real
-  host exercises are: `plugMain` and `instantiateGL` (the `SetTextParameter`
-  trap lives there), whether Resolume honours the parameter groups, and what
-  the host's clock and blend state actually look like on the way in.
+- ☠️ **In Resolume, only the preset menu has been checked.** In Arena 7.29 on
+  macOS every preset is listed, and adding the effect with each one gives
+  exactly the values `presets/arena.json` asks for (`arena_presets.py check`,
+  from stoatworks-backend/resolume-presets), so `plugMain` and `instantiateGL`
+  have run in a real host. That check sets values and reads them back; it
+  never looks at the trail. Everything else above runs the plugin class
+  directly in a headless GL context. What only a real host shows is still
+  unseen: whether Resolume honours the parameter groups, what the trail looks
+  like there, and what the host's clock and blend state actually look like on
+  the way in. The repeat fix is checked in the harness, not in Resolume.
 - ☠️ **In DaVinci Resolve it has only been run as a Fusion tool**: from v0.1.5
   (the frame-rate guard) a render job of MediaIn → Afterglow → MediaOut
   completes in Resolve Studio 21.1 on macOS (2026-10-04). That is a render, not

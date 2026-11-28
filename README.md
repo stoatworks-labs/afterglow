@@ -1,11 +1,13 @@
 # Afterglow
 
 > **AI-assisted project.** This codebase was created with [Claude](https://claude.com/claude-code)
-> (Anthropic), directed and reviewed by a human author. It has **never been loaded into
-> Resolume**. The OpenFX build has rendered as a tool on Resolve's Fusion page (from v0.1.5,
-> which fixed every render failing there) and nowhere else, and both the macOS universal bundle
-> and the Windows x64 DLL build in CI. Beyond that it's only been compiled, rendered and
-> measured offline, by a harness that drives the plugin class itself in a headless GL context:
+> (Anthropic), directed and reviewed by a human author. In Resolume it has **only had its
+> preset menu checked** (Arena 7.29 on macOS), which sets values and reads them back rather
+> than looking at the picture. The OpenFX build has rendered as a tool on Resolve's Fusion
+> page (from v0.1.5, which fixed every render failing there) and nowhere else, and both the
+> macOS universal bundle and the Windows x64 DLL build in CI. Beyond that it's only been
+> compiled, rendered and measured offline, by a harness that drives the plugin class itself in
+> a headless GL context:
 > the shipped GLSL agrees with an independent C++ version of the same maths in **365,696
 > comparisons with zero disagreements**, and footage that isn't moving comes out byte-for-byte
 > as it went in. More under [Status](#status). Check it in your own rig before you trust it in
@@ -86,6 +88,15 @@ hangs on and drops late, high and only the last few frames read at all. Blend
 decides how they combine: a weighted average, added, screened, or the
 brightest of them.
 
+From v0.1.6 a frame is a new moment on the host's clock, not a draw. Resolume
+draws each instant more than once (the preview, the output, the thumbnails),
+and before v0.1.6 every one of those draws went into the queue as another copy
+of the same frame, so under Resolume the trail held every frame twice and
+lasted half as long as Frames said. Now a draw at the same host time, to within
+half a millisecond, still draws but doesn't move the queue on. More than eight
+of those in a row is taken as a stopped clock, and then every draw counts
+again, as before.
+
 **The decay.** This is the part that makes it more than an echo. Every control below
 describes what has happened to a frame by the time it reaches the *end* of the
 queue, and each frame gets that much of it in proportion to its own age:
@@ -117,6 +128,22 @@ set. Crush, Pixelate, Drift and Zoom are all up.*
 
 **Eight factory presets**: Clean Echo, Slow Burn, Datamosh, Undertow, Spin
 Cycle, Bad Tape, Phosphor, Ghost Print.
+
+**Resolume's own preset menu** (the dropdown at the top of the effect's panel)
+has twelve from v0.1.6: the eight above, which also set the Preset control so
+the two agree, plus four the control doesn't have. **Long Smear** is the
+longest queue, thirty-two frames, falling away late; **Rainbow Trail** turns
+each ghost further round the colour wheel, with no bleach or halation to dull
+it; **Ghosts Only** is the trail on black with the live frame left out, the
+brightest ghost winning; **Pixel Drift** coarsens, crushes and drifts each ghost
+with its age, added. There's nothing to install: the first time Arena or Avenue
+loads Afterglow, it writes them into `Documents/Resolume Arena/Presets/Video
+Effects/SW Afterglow/` (Avenue's own folder in Avenue) before Resolume reads
+that folder. Loaded anywhere but Resolume, it writes nothing. They leave
+Resolution, Mix and Arena's Opacity alone. Afterglow only replaces a preset it
+wrote and you haven't changed: edit one and yours stays, delete one and it stays
+gone. Delete the folder to get them all back, or set
+`STOATWORKS_ARENA_PRESETS=off` to stop it writing anything.
 
 ## The one thing worth knowing
 
@@ -222,6 +249,8 @@ Verified by measurement on an M4 Max, macOS 26.4:
 | GLSL decay vs C++ decay | 15 cases × 4 aspect ratios × 2 noise scales × 2 phases × 127 points — **365,696 comparisons, 0 disagreements** |
 | No dead controls | all **23** parameters measurably change the picture |
 | Factory presets | all 8, against all 3 host behaviours, in both builds |
+| The same instant drawn three times | 40 frames drawn once and the same 40 drawn three times each: **the same picture to the byte**, with Hold at 1 frame a slot and at 5 (`agtest --repeat 3`) |
+| Resolume's preset menu matches the Preset control | `tools/arena_presets_table.py --check`, and the preset kit's `build . --check` on the compiled-in XML |
 | Browser demo | its GLSL is this repo's, character for character; its ported maths agrees to 1.8e-7 |
 | macOS binary | universal (`x86_64 arm64`), exports `plugMain` |
 | Windows x64 | builds green in CI, plus the OpenFX bundle and the NSIS installer |
@@ -231,7 +260,12 @@ Verified by measurement on an M4 Max, macOS 26.4:
 
 Run it yourself with `tools/verify.sh`.
 
-**Not yet done:** never loaded into Resolume; in Resolve only run as a Fusion
+**Checked in Resolume:** only the preset menu. In Resolume Arena 7.29 on macOS
+every preset is listed, and applying each one gives exactly the values it asks
+for (`arena_presets.py check`). That check sets values and reads them back.
+
+**Not yet done:** how the trail looks in Resolume is unchecked, and the repeat
+fix above is checked in the harness, not there; in Resolve only run as a Fusion
 tool (from v0.1.5, which fixed every render failing there), never on its other
 pages; and the browser demo has never been watched running, only proved to be running this
 repo's shaders and maths. The Linux OpenFX bundle *is* built: it comes out of an
