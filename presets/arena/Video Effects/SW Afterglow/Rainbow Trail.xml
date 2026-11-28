@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Preset name="Rainbow Trail" uniqueId="AG01" className="SW Afterglow">
+  <versionInfo name="Resolume Arena" majorVersion="7" minorVersion="29" microVersion="0" revision="33052"/>
+  <RenderPass name="SW Afterglow" type="DryWetEffect" uniqueTypeId="AG01" uniqueId="4091845994796" baseType="DryWetEffect">
+    <Params name="Params">
+    </Params>
+    <RenderPass name="SW Afterglow" type="FFGLEffect" uniqueTypeId="AG01" uniqueId="5282815399596" baseType="Effect" dwType="Effect">
+      <Params name="Params">
+        <ParamRange name="Frames" T="DOUBLE" default="0.5299999713897705" value="0.7">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Hold" T="DOUBLE" default="0" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Decay" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Blend" T="FLOAT" default="1" value="1" storeChoices="0"/>
+        <ParamRange name="Gain" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Crush" T="DOUBLE" default="0" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Pixelate" T="DOUBLE" default="0" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Warp" T="DOUBLE" default="0" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Warp Scale" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Warp Speed" T="DOUBLE" default="0.30000001192092896" value="0.30000001192092896">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Drift" T="DOUBLE" default="0" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Direction" T="DOUBLE" default="0" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Zoom" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Spin" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Hue Shift" T="DOUBLE" default="0.5" value="0.7">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Bleach" T="DOUBLE" default="0.25" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Halation" T="DOUBLE" default="0.25" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Halation Size" T="DOUBLE" default="0.44999998807907104" value="0.44999998807907104">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Halation Tint" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Background" T="FLOAT" default="2" value="2" storeChoices="0"/>
+        <ParamChoice name="Preset" T="FLOAT" default="0" value="0" storeChoices="0"/>
+      </Params>
+      <FFGLPlugin name="FFGLPlugin" uniqueId="AG01"/>
+    </RenderPass>
+  </RenderPass>
+</Preset>

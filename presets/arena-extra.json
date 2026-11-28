@@ -1,0 +1,45 @@
+{
+  "both": [
+    {
+      "name": "Long Smear",
+      "params": {
+        "Frames": 1.0,
+        "Hold": 0.0,
+        "Decay": 0.25,
+        "Blend": "Blend",
+        "Bleach": 0.2,
+        "Halation": 0.1
+      }
+    },
+    {
+      "name": "Rainbow Trail",
+      "params": {
+        "Frames": 0.7,
+        "Hue Shift": 0.7,
+        "Blend": "Blend",
+        "Bleach": 0.0,
+        "Halation": 0.0
+      }
+    },
+    {
+      "name": "Ghosts Only",
+      "params": {
+        "Background": "Ghosts",
+        "Frames": 0.6,
+        "Decay": 0.5,
+        "Blend": "Lighten"
+      }
+    },
+    {
+      "name": "Pixel Drift",
+      "params": {
+        "Pixelate": 0.6,
+        "Drift": 0.5,
+        "Direction": 0.25,
+        "Crush": 0.4,
+        "Frames": 0.5,
+        "Blend": "Add"
+      }
+    }
+  ]
+}

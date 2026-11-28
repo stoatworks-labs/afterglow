@@ -1,0 +1,232 @@
+{
+  "SW Afterglow": {
+    "uid": "AG01",
+    "kind": "effect",
+    "harvested_from": "Arena 7.29.0",
+    "params": [
+      {
+        "name": "Opacity",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 1.0,
+        "drywet": true
+      },
+      {
+        "name": "Frames",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5299999713897705
+      },
+      {
+        "name": "Hold",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Decay",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Blend",
+        "type": "choice",
+        "options": [
+          "Add",
+          "Blend",
+          "Lighten",
+          "Screen"
+        ],
+        "default": "Blend",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        "default_value": 1.0
+      },
+      {
+        "name": "Gain",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Resolution",
+        "type": "choice",
+        "options": [
+          "Full",
+          "Half",
+          "Quarter",
+          "Eighth"
+        ],
+        "default": "Full",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        "default_value": 0.0
+      },
+      {
+        "name": "Crush",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Pixelate",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Warp",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Warp Scale",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Warp Speed",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.30000001192092896
+      },
+      {
+        "name": "Drift",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Direction",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Zoom",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Spin",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Hue Shift",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Bleach",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.25
+      },
+      {
+        "name": "Halation",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.25
+      },
+      {
+        "name": "Halation Size",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.44999998807907104
+      },
+      {
+        "name": "Halation Tint",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Background",
+        "type": "choice",
+        "options": [
+          "Black",
+          "Ghosts",
+          "Source",
+          "Transparent"
+        ],
+        "default": "Source",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        "default_value": 2.0
+      },
+      {
+        "name": "Mix",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 1.0
+      },
+      {
+        "name": "Preset",
+        "type": "choice",
+        "options": [
+          "Custom",
+          "Bad Tape",
+          "Clean Echo",
+          "Datamosh",
+          "Ghost Print",
+          "Phosphor",
+          "Slow Burn",
+          "Spin Cycle",
+          "Undertow"
+        ],
+        "default": "Custom",
+        "values": [
+          0.0,
+          6.0,
+          1.0,
+          3.0,
+          8.0,
+          7.0,
+          2.0,
+          5.0,
+          4.0
+        ],
+        "default_value": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "SW Afterglow": {
+    "kind": "effect",
+    "uid": "AG01",
+    "keep": [
+      "Resolution",
+      "Mix",
+      "Opacity"
+    ],
+    "presets": [
+      {
+        "name": "Clean Echo",
+        "params": {
+          "Frames": 0.53,
+          "Hold": 0.0,
+          "Decay": 0.5,
+          "Blend": "Screen",
+          "Gain": 0.5,
+          "Crush": 0.0,
+          "Pixelate": 0.0,
+          "Warp": 0.0,
+          "Warp Scale": 0.5,
+          "Warp Speed": 0.3,
+          "Drift": 0.0,
+          "Direction": 0.0,
+          "Zoom": 0.5,
+          "Spin": 0.5,
+          "Hue Shift": 0.5,
+          "Bleach": 0.0,
+          "Halation": 0.0,
+          "Halation Size": 0.45,
+          "Halation Tint": 0.5,
+          "Background": "Source",
+          "Preset": "Clean Echo"
+        }
+      },
+      {
+        "name": "Slow Burn",
+        "params": {
+          "Frames": 0.86,
+          "Hold": 0.43,
+          "Decay": 0.3,
+          "Blend": "Screen",
+          "Gain": 0.55,
+          "Crush": 0.0,
+          "Pixelate": 0.0,
+          "Warp": 0.0,
+          "Warp Scale": 0.5,
+          "Warp Speed": 0.3,
+          "Drift": 0.0,
+          "Direction": 0.0,
+          "Zoom": 0.5,
+          "Spin": 0.5,
+          "Hue Shift": 0.5,
+          "Bleach": 0.45,
+          "Halation": 0.7,
+          "Halation Size": 0.62,
+          "Halation Tint": 0.8,
+          "Background": "Source",
+          "Preset": "Slow Burn"
+        }
+      },
+      {
+        "name": "Datamosh",
+        "params": {
+          "Frames": 0.2,
+          "Hold": 0.14,
+          "Decay": 0.65,
+          "Blend": "Add",
+          "Gain": 0.45,
+          "Crush": 0.85,
+          "Pixelate": 0.55,
+          "Warp": 0.0,
+          "Warp Scale": 0.5,
+          "Warp Speed": 0.3,
+          "Drift": 0.0,
+          "Direction": 0.0,
+          "Zoom": 0.5,
+          "Spin": 0.5,
+          "Hue Shift": 0.6,
+          "Bleach": 0.0,
+          "Halation": 0.0,
+          "Halation Size": 0.45,
+          "Halation Tint": 0.5,
+          "Background": "Source",
+          "Preset": "Datamosh"
+        }
+      },
+      {
+        "name": "Undertow",
+        "params": {
+          "Frames": 0.75,
+          "Hold": 0.0,
+          "Decay": 0.42,
+          "Blend": "Screen",
+          "Gain": 0.55,
+          "Crush": 0.0,
+          "Pixelate": 0.0,
+          "Warp": 0.0,
+          "Warp Scale": 0.5,
+          "Warp Speed": 0.3,
+          "Drift": 0.4,
+          "Direction": 0.75,
+          "Zoom": 0.36,
+          "Spin": 0.5,
+          "Hue Shift": 0.5,
+          "Bleach": 0.3,
+          "Halation": 0.3,
+          "Halation Size": 0.55,
+          "Halation Tint": 0.6,
+          "Background": "Source",
+          "Preset": "Undertow"
+        }
+      },
+      {
+        "name": "Spin Cycle",
+        "params": {
+          "Frames": 0.67,
+          "Hold": 0.14,
+          "Decay": 0.5,
+          "Blend": "Screen",
+          "Gain": 0.6,
+          "Crush": 0.0,
+          "Pixelate": 0.0,
+          "Warp": 0.0,
+          "Warp Scale": 0.5,
+          "Warp Speed": 0.3,
+          "Drift": 0.0,
+          "Direction": 0.0,
+          "Zoom": 0.56,
+          "Spin": 0.62,
+          "Hue Shift": 0.68,
+          "Bleach": 0.0,
+          "Halation": 0.25,
+          "Halation Size": 0.45,
+          "Halation Tint": 0.3,
+          "Background": "Source",
+          "Preset": "Spin Cycle"
+        }
+      },
+      {
+        "name": "Bad Tape",
+        "params": {
+          "Frames": 0.45,
+          "Hold": 0.29,
+          "Decay": 0.55,
+          "Blend": "Blend",
+          "Gain": 0.5,
+          "Crush": 0.6,
+          "Pixelate": 0.0,
+          "Warp": 0.62,
+          "Warp Scale": 0.28,
+          "Warp Speed": 0.45,
+          "Drift": 0.3,
+          "Direction": 0.0,
+          "Zoom": 0.5,
+          "Spin": 0.5,
+          "Hue Shift": 0.44,
+          "Bleach": 0.55,
+          "Halation": 0.4,
+          "Halation Size": 0.5,
+          "Halation Tint": 0.7,
+          "Background": "Source",
+          "Preset": "Bad Tape"
+        }
+      },
+      {
+        "name": "Phosphor",
+        "params": {
+          "Frames": 0.8,
+          "Hold": 0.14,
+          "Decay": 0.35,
+          "Blend": "Screen",
+          "Gain": 0.5,
+          "Crush": 0.0,
+          "Pixelate": 0.0,
+          "Warp": 0.0,
+          "Warp Scale": 0.5,
+          "Warp Speed": 0.3,
+          "Drift": 0.0,
+          "Direction": 0.0,
+          "Zoom": 0.5,
+          "Spin": 0.5,
+          "Hue Shift": 0.5,
+          "Bleach": 0.65,
+          "Halation": 0.85,
+          "Halation Size": 0.72,
+          "Halation Tint": 0.9,
+          "Background": "Black",
+          "Preset": "Phosphor"
+        }
+      },
+      {
+        "name": "Ghost Print",
+        "params": {
+          "Frames": 0.62,
+          "Hold": 0.29,
+          "Decay": 0.45,
+          "Blend": "Lighten",
+          "Gain": 0.7,
+          "Crush": 0.35,
+          "Pixelate": 0.0,
+          "Warp": 0.0,
+          "Warp Scale": 0.5,
+          "Warp Speed": 0.3,
+          "Drift": 0.25,
+          "Direction": 0.13,
+          "Zoom": 0.5,
+          "Spin": 0.5,
+          "Hue Shift": 0.34,
+          "Bleach": 0.4,
+          "Halation": 0.35,
+          "Halation Size": 0.55,
+          "Halation Tint": 0.4,
+          "Background": "Ghosts",
+          "Preset": "Ghost Print"
+        }
+      },
+      {
+        "name": "Long Smear",
+        "params": {
+          "Frames": 1.0,
+          "Hold": 0.0,
+          "Decay": 0.25,
+          "Blend": "Blend",
+          "Bleach": 0.2,
+          "Halation": 0.1
+        }
+      },
+      {
+        "name": "Rainbow Trail",
+        "params": {
+          "Frames": 0.7,
+          "Hue Shift": 0.7,
+          "Blend": "Blend",
+          "Bleach": 0.0,
+          "Halation": 0.0
+        }
+      },
+      {
+        "name": "Ghosts Only",
+        "params": {
+          "Background": "Ghosts",
+          "Frames": 0.6,
+          "Decay": 0.5,
+          "Blend": "Lighten"
+        }
+      },
+      {
+        "name": "Pixel Drift",
+        "params": {
+          "Pixelate": 0.6,
+          "Drift": 0.5,
+          "Direction": 0.25,
+          "Crush": 0.4,
+          "Frames": 0.5,
+          "Blend": "Add"
+        }
+      }
+    ]
+  }
+}

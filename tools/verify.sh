@@ -210,6 +210,30 @@ else
 fi
 
 echo
+echo "== repeat: the same instant drawn three times is still one frame"
+# Resolume draws each instant more than once -- the preview, the output, a
+# thumbnail -- and the queue is counted in frames, so before v0.1.6 every
+# repeat went into the trail as a second copy of the same frame. 40 frames
+# drawn once against the same 40 drawn three times each must be the same
+# picture to the byte, with Hold at 1 and with Hold stretching the slots.
+repeat_dir=$( mktemp -d )
+repeat_ok=1
+for hold in 0 0.5; do
+	./$BUILD/agtest --width 320 --height 180 --frames 40 --set "Hold=$hold" \
+		--out "$repeat_dir/once.png" >/dev/null 2>&1 || repeat_ok=0
+	./$BUILD/agtest --width 320 --height 180 --frames 40 --set "Hold=$hold" --repeat 3 \
+		--out "$repeat_dir/thrice.png" >/dev/null 2>&1 || repeat_ok=0
+	if cmp -s "$repeat_dir/once.png" "$repeat_dir/thrice.png"; then
+		echo "   Hold=$hold: drawn once and drawn three times are the same picture"
+	else
+		echo "   *** Hold=$hold: drawing each frame three times changed the picture"
+		repeat_ok=0
+	fi
+done
+rm -rf "$repeat_dir"
+(( repeat_ok )) || failures+=("repeat")
+
+echo
 echo "== pipe: the fleet's --pipe contract"
 # Whole frames only, a clean exit at the end of the stream, and a closed
 # stdout reported as exit 1 rather than the 141 of an unhandled SIGPIPE --
@@ -330,6 +354,32 @@ if [[ -f "$bundle" ]]; then
 else
 	echo "   skipped: no universal build. Run:"
 	echo "     cmake -B build-universal -DCMAKE_BUILD_TYPE=Release && cmake --build build-universal"
+fi
+
+# ---------------------------------------------------------------------------
+# Resolume's own preset menu.
+#
+# presets/arena.json is generated from source/Presets.h, and the XML CMake compiles in is built from presets/arena.json by
+# stoatworks-backend/resolume-presets. Both must be current. The kit lives outside this repo,
+# so a machine without the backend checkout skips that half.
+# ---------------------------------------------------------------------------
+echo
+echo "== Arena presets: Resolume's own menu matches the Preset control"
+if python3 tools/arena_presets_table.py --check; then
+	:
+else
+	failures+=("arena presets table")
+fi
+KIT="${ARENA_PRESETS_KIT:-$HOME/Projects/infrastructure/stoatworks-backend/resolume-presets/arena_presets.py}"
+if [[ -f "$KIT" ]]; then
+	if python3 "$KIT" build . --check; then
+		echo "   presets/arena/**.xml agrees with presets/arena.json"
+	else
+		echo "   *** presets/arena/**.xml is stale: run $KIT build ."
+		failures+=("arena presets xml")
+	fi
+else
+	echo "   skipped: no preset kit at $KIT (set ARENA_PRESETS_KIT)"
 fi
 
 echo

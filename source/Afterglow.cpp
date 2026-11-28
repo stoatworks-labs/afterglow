@@ -1,4 +1,5 @@
 #include "Afterglow.h"
+#include "ArenaPresets.h"
 
 #include "Controls.h"
 #include "Decay.h"
@@ -59,6 +60,18 @@ constexpr double kMaxFrameDelta = 0.25;
 
 /// Frames that must agree before the host's clock unit is settled.
 constexpr int kClockVotes = 4;
+
+/// Closer than this to the last frame's time is the same instant rendered
+/// again, not a new frame: Resolume draws one instant for the preview, the
+/// output and a thumbnail. Half a millisecond is 2000 fps, which no real frame
+/// rate reaches.
+constexpr double kRepeatSeconds = 0.0005;
+
+/// More repeats in a row than any host draws one instant for: past this the
+/// clock is stuck -- a host that never advances it, or one paused while the
+/// picture still moves -- and every frame counts again, as it did before
+/// repeats were detected at all.
+constexpr int kMaxRepeats = 8;
 
 /// The colour a halation ring actually is: red light scattering back through
 /// the film base, with the emulsion having stopped the blue first.
@@ -280,6 +293,11 @@ Afterglow::Afterglow()
 	FFGLLog::LogToHost( "Created Afterglow effect" );
 
 	diag::init();
+
+	// Resolume's own preset menu. The constructor and not InitGL: the SDK
+	// builds a prototype instance when the plugin loads, before Arena lists
+	// its presets, so they are there on the very first launch.
+	stoatworks::arena_presets::installBundled( &afterglow::diag::info );
 }
 
 //---------------------------------------------------------------------------
@@ -509,7 +527,25 @@ FFResult Afterglow::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 	const double now = ( raw >= 0.0 && clockScale != 0.0 ) ? raw * clockScale
 	                                                       : wallNow - wallStart;
 
+	// The same instant rendered again. The queue is counted in FRAMES, so a
+	// repeat that went into it would be a second copy of this frame in the
+	// trail: under Resolume, which draws each instant for the preview and
+	// the output, the trail held every frame twice and lasted half as long
+	// as Frames said. A repeat still draws, and still writes the newest slot,
+	// so a host that lies about its clock loses the trail, not the picture.
+	//
+	// Only a short run of them, though: see kMaxRepeats.
+	bool repeated = false;
 	if( lastHostTime >= 0.0 )
+	{
+		const double step = now - lastHostTime;
+		if( step >= 0.0 && step < kRepeatSeconds )
+			repeated = ++repeatRun <= kMaxRepeats;
+		else
+			repeatRun = 0;
+	}
+
+	if( lastHostTime >= 0.0 && !repeated )
 	{
 		const double delta = std::clamp( now - lastHostTime, 0.0, kMaxFrameDelta );
 		warpPhase += delta * static_cast< double >( WarpSpeedFromParam( params[ PT_WARP_SPEED ] ) );
@@ -520,7 +556,10 @@ FFResult Afterglow::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 		            + " scale=" + std::to_string( clockScale )
 		            + " seconds=" + std::to_string( now ) );
 
-	lastHostTime = now;
+	// Not moved on a repeat, so a run of them cannot creep forward into
+	// looking like a frame.
+	if( !repeated )
+		lastHostTime = now;
 
 	//---------------------------------------------------------------------
 	// What the controls say.
@@ -617,15 +656,18 @@ FFResult Afterglow::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 	// rate -- a defect that looks like dropped frames rather than like the
 	// control that was moved.
 	//---------------------------------------------------------------------
-	if( filled > 0 && ( captureTick % hold ) == 0 )
+	if( !repeated )
 	{
-		head = ( head + 1 ) % frames;
-		if( filled < frames )
-			++filled;
+		if( filled > 0 && ( captureTick % hold ) == 0 )
+		{
+			head = ( head + 1 ) % frames;
+			if( filled < frames )
+				++filled;
+		}
+		++captureTick;
 	}
 	if( filled == 0 )
 		filled = 1;
-	++captureTick;
 
 	{
 		ScopedFBOBinding fbo( slots[ head ].GetGLID(), ScopedFBOBinding::RB_REVERT );

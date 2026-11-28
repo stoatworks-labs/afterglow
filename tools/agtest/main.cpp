@@ -891,6 +891,8 @@ void usage()
 		"  --height N        height (default 720)\n"
 		"  --frames N        frames to render before reading back (default 40)\n"
 		"  --fps N           synthetic frame rate driving the clock (default 60)\n"
+		"  --repeat N        render every frame N times at the same time, as Resolume\n"
+		"                    does for its preview and output; the picture must not change\n"
 		"  --noise F         per-frame noise on the source, 0..1\n"
 		"  --set \"Name=V\"    set a parameter by its display name, 0..1. Repeatable.\n"
 		"  --list            print every parameter and its default, then exit\n"
@@ -1429,6 +1431,7 @@ int main( int argc, char** argv )
 	//being empty rather than of the effect.
 	int frames   = 40;
 	double fps   = 60.0;
+	int repeat   = 1;
 	float noise  = 0.0f;
 	bool wantList  = false;
 	bool wantDecay = false;
@@ -1462,6 +1465,8 @@ int main( int argc, char** argv )
 			frames = std::atoi( argv[ ++i ] );
 		else if( argument == "--fps" && hasNext )
 			fps = std::strtod( argv[ ++i ], nullptr );
+		else if( argument == "--repeat" && hasNext )
+			repeat = std::atoi( argv[ ++i ] );
 		else if( argument == "--noise" && hasNext )
 			noise = std::strtof( argv[ ++i ], nullptr );
 		else if( argument == "--set" && hasNext )
@@ -1488,9 +1493,9 @@ int main( int argc, char** argv )
 		}
 	}
 
-	if( width <= 0 || height <= 0 || frames <= 0 || fps <= 0.0 )
+	if( width <= 0 || height <= 0 || frames <= 0 || fps <= 0.0 || repeat <= 0 )
 	{
-		std::fprintf( stderr, "width, height, frames and fps must all be positive\n" );
+		std::fprintf( stderr, "width, height, frames, fps and repeat must all be positive\n" );
 		return 2;
 	}
 
@@ -1743,14 +1748,21 @@ int main( int argc, char** argv )
 		glTexSubImage2D( GL_TEXTURE_2D, 0, 0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, source.data() );
 		glBindTexture( GL_TEXTURE_2D, 0 );
 
-		glBindFramebuffer( GL_FRAMEBUFFER, outputFBO );
-		glViewport( 0, 0, width, height );
-		glClearColor( 0.0f, 0.0f, 0.0f, 0.0f );
-		glClear( GL_COLOR_BUFFER_BIT );
-		if( plugin.ProcessOpenGL( &process ) != FF_SUCCESS )
+		//The same instant drawn again, clock and picture unchanged: what
+		//Resolume does for its preview, its output and a thumbnail. A queue
+		//that took each one for a frame would hold every frame N times.
+		for( int pass = 0; pass < repeat; ++pass )
 		{
-			std::fprintf( stderr, "ProcessOpenGL failed on frame %d\n", frame );
-			return 1;
+			driveClock( plugin, static_cast< double >( frame ) / fps );
+			glBindFramebuffer( GL_FRAMEBUFFER, outputFBO );
+			glViewport( 0, 0, width, height );
+			glClearColor( 0.0f, 0.0f, 0.0f, 0.0f );
+			glClear( GL_COLOR_BUFFER_BIT );
+			if( plugin.ProcessOpenGL( &process ) != FF_SUCCESS )
+			{
+				std::fprintf( stderr, "ProcessOpenGL failed on frame %d\n", frame );
+				return 1;
+			}
 		}
 	}
 
