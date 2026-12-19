@@ -40,14 +40,14 @@ out of the effect exactly as they went in.*
 
 ## Download
 
-**[v0.1.6](https://github.com/stoatworks-labs/afterglow/releases/tag/v0.1.6)** — prebuilt for macOS, Windows and Linux. Pick your platform:
+**[v0.1.7](https://github.com/stoatworks-labs/afterglow/releases/tag/v0.1.7)** — prebuilt for macOS, Windows and Linux. Pick your platform:
 
 <details>
 <summary><b>macOS</b> — Universal (Apple Silicon + Intel)</summary>
 
 | Build | Download | Size |
 | --- | --- | --- |
-| Universal (Apple Silicon + Intel) · .dmg disk image | [`afterglow-0.1.6-macos-universal.dmg`](https://github.com/stoatworks-labs/afterglow/releases/download/v0.1.6/afterglow-0.1.6-macos-universal.dmg) | 283 KB |
+| Universal (Apple Silicon + Intel) · .dmg disk image | [`afterglow-0.1.7-macos-universal.dmg`](https://github.com/stoatworks-labs/afterglow/releases/download/v0.1.7/afterglow-0.1.7-macos-universal.dmg) | 283 KB |
 | Universal (Apple Silicon + Intel) · .zip archive | [`afterglow-macos-universal.zip`](https://github.com/stoatworks-labs/afterglow/releases/latest/download/afterglow-macos-universal.zip) | 238 KB |
 | Universal (Apple Silicon + Intel) · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`afterglow-ofx-macos-universal.zip`](https://github.com/stoatworks-labs/afterglow/releases/latest/download/afterglow-ofx-macos-universal.zip) | 258 KB |
 
@@ -58,7 +58,7 @@ out of the effect exactly as they went in.*
 
 | Build | Download | Size |
 | --- | --- | --- |
-| x64 · .exe installer | [`afterglow-0.1.6-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/afterglow/releases/download/v0.1.6/afterglow-0.1.6-windows-x86_64-setup.exe) | 271 KB |
+| x64 · .exe installer | [`afterglow-0.1.7-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/afterglow/releases/download/v0.1.7/afterglow-0.1.7-windows-x86_64-setup.exe) | 271 KB |
 | x64 · .zip archive | [`afterglow-windows-x86_64.zip`](https://github.com/stoatworks-labs/afterglow/releases/latest/download/afterglow-windows-x86_64.zip) | 148 KB |
 | x64 · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`afterglow-ofx-windows-x86_64.zip`](https://github.com/stoatworks-labs/afterglow/releases/latest/download/afterglow-ofx-windows-x86_64.zip) | 75 KB |
 
